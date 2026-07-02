@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0" />
+  <title>Lavender Clothing — Elegant Fashion for Every Woman</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Lavender" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#FCFBFC" id="themeColorMeta" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* reset & base */
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background var(--transition), color var(--transition);
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    :root {
+      --lavender-pale: #F4F0FB;
+      --lavender-wash: #EDE6F8;
+      --lavender-soft: #D9CBF0;
+      --lavender-mid: #B8A0DE;
+      --lavender-deep: #6E4FA0;
+      --lavender-deep-2: #5A3E85;
+      --ink: #18141F;
+      --ink-soft: #3A3345;
+      --white: #FFFFFF;
+      --cream: #FCFBFC;
+      --line: #E3D9F2;
+      --shadow: 0 10px 30px rgba(90, 62, 133, 0.12);
+      --radius-s: 10px;
+      --radius-m: 18px;
+      --radius-l: 28px;
+      --bg: var(--cream);
+      --surface: var(--white);
+      --text: var(--ink);
+      --text-muted: #6b6376;
+      --border: var(--line);
+      --tape: var(--lavender-deep);
+      --transition: 320ms cubic-bezier(.4, 0, .2, 1);
+    }
+    [data-theme="dark"] {
+      --bg: #141019;
+      --surface: #1E1826;
+      --text: #F3EEFA;
+      --text-muted: #B3A6C4;
+      --border: #332A44;
+      --lavender-pale: #241C31;
+      --lavender-wash: #2A2137;
+      --lavender-soft: #3B2E52;
+      --lavender-mid: #8F73C4;
+      --lavender-deep: #B49CE8;
+      --lavender-deep-2: #C9B4F5;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    /* typography & utilities */
+    .serif { font-family: 'Fraunces', -apple-system, serif; }
+    .btn:active, .icon-btn:active, .card:active, .cat-tab:active, .filter-chip:active, .size-chip:active { transform: scale(.96); }
+    .eyebrow {
+      font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--lavender-deep); font-weight: 700; margin-bottom: 10px; display: block;
+    }
+    [data-theme="dark"] .eyebrow { color: var(--lavender-mid); }
+    .section { padding: 76px 6vw; }
+    .section-head { max-width: 640px; margin-bottom: 44px; }
+    .section-head h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 500; line-height: 1.15; }
+    .section-head p { color: var(--text-muted); margin-top: 12px; font-size: 15.5px; line-height: 1.6; }
+
+    /* tape divider */
+    .tape {
+      position: relative; height: 34px; margin: 0 6vw;
+      background-image:
+        repeating-linear-gradient(90deg, var(--tape) 0 1.5px, transparent 1.5px 40px),
+        repeating-linear-gradient(90deg, var(--lavender-mid) 0 1px, transparent 1px 8px);
+      background-position: 0 100%, 0 60%;
+      background-repeat: repeat-x;
+      background-size: 40px 14px, 8px 8px;
+      opacity: .55;
+    }
+    .tape::before {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--tape); opacity: .4;
+    }
+
+    /* toasts */
+    #toast-container { position: fixed; top: 18px; right: 18px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+    .toast {
+      background: var(--ink); color: var(--white); padding: 13px 20px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 600; box-shadow: var(--shadow);
+      animation: toastIn .35s ease, toastOut .35s ease 2.6s forwards;
+      display: flex; align-items: center; gap: 8px;
+    }
+    [data-theme="dark"] .toast { background: var(--lavender-deep); color: var(--ink); }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes toastOut { to { opacity: 0; transform: translateY(-10px); } }
+
+    /* banner */
+    .banner {
+      background: var(--ink); color: var(--lavender-wash); text-align: center; font-size: 13px; font-weight: 600;
+      padding: calc(10px + env(safe-area-inset-top)) 40px 10px; letter-spacing: .02em; position: relative;
+    }
+    .banner b { color: var(--lavender-soft); }
+    .banner button { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: none; border: none; color: inherit; font-size: 18px; opacity: .7; }
+    .banner.hidden { display: none; }
+
+    /* header */
+    .site-header {
+      position: sticky; top: 0; z-index: 500; background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(14px); border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex; align-items: center; gap: 20px; padding: 16px 6vw; max-width: 1440px; margin: 0 auto;
+    }
+    .logo { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500; letter-spacing: .01em; white-space: nowrap; }
+    .logo span { color: var(--lavender-deep); font-style: italic; }
+    .main-nav {
+      display: flex; gap: 28px; margin: 0 auto; font-size: 14px; font-weight: 600;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 4px 0;
+    }
+    .main-nav::-webkit-scrollbar { display: none; }
+    .main-nav a { 
+      position: relative; padding: 6px 0; color: var(--text); opacity: .82; 
+      transition: opacity var(--transition); white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .main-nav a:hover { opacity: 1; }
+    .main-nav a::after { content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 1.5px; background: var(--lavender-deep); transition: width var(--transition); }
+    .main-nav a:hover::after { width: 100%; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid transparent; background: none;
+      display: flex; align-items: center; justify-content: center; position: relative; color: var(--text);
+      transition: background var(--transition), border var(--transition);
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { background: var(--lavender-wash); border-color: var(--border); }
+    .icon-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+    .badge {
+      position: absolute; top: -2px; right: -2px; background: var(--lavender-deep); color: var(--white);
+      font-size: 10px; font-weight: 800; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    }
+    .search-wrap { display: flex; align-items: center; overflow: hidden; max-width: 0; transition: max-width var(--transition); }
+    .search-wrap.open { max-width: 220px; margin-right: 4px; }
+    .search-wrap input {
+      width: 200px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      border-radius: 999px; padding: 8px 14px; font-size: 13px; outline: none;
+    }
+    .hamburger { display: none; background: none; border: none; width: 36px; height: 36px; flex-direction: column; justify-content: center; gap: 5px; }
+    .hamburger span { display: block; height: 1.6px; background: var(--text); border-radius: 2px; transition: var(--transition); }
+
+    /* buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 30px; border-radius: 999px; font-size: 13.5px; font-weight: 700; letter-spacing: .02em;
+      border: 1.5px solid var(--ink); cursor: pointer; transition: all var(--transition); white-space: nowrap;
+    }
+    .btn-primary { background: var(--ink); color: var(--white); }
+    .btn-primary:hover { background: var(--lavender-deep); border-color: var(--lavender-deep); transform: translateY(-2px); }
+    [data-theme="dark"] .btn-primary { background: var(--lavender-deep); color: var(--ink); border-color: var(--lavender-deep); }
+    [data-theme="dark"] .btn-primary:hover { background: var(--lavender-mid); }
+    .btn-outline { background: transparent; color: var(--text); border-color: var(--ink); }
+    .btn-outline:hover { background: var(--ink); color: var(--white); }
+    [data-theme="dark"] .btn-outline { border-color: var(--border); }
+    [data-theme="dark"] .btn-outline:hover { background: var(--lavender-deep); color: var(--ink); border-color: var(--lavender-deep); }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 9px 18px; font-size: 12.5px; }
+
+    /* views */
+    .view { display: none; animation: fadeIn .5s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* hero */
+    .hero {
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px;
+      padding: 64px 6vw 40px; max-width: 1440px; margin: 0 auto; min-height: 78vh;
+    }
+    .hero-copy h1 {
+      font-family: 'Fraunces', serif; font-size: clamp(38px, 5.4vw, 68px); line-height: 1.05; font-weight: 500;
+      margin: 14px 0 22px; max-width: 12ch;
+    }
+    .hero-copy h1 em { color: var(--lavender-deep); font-style: italic; font-weight: 400; }
+    .hero-copy p { font-size: 16px; color: var(--text-muted); max-width: 42ch; line-height: 1.7; margin-bottom: 32px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-visual {
+      position: relative; aspect-ratio: 1/1; border-radius: var(--radius-l);
+      background: radial-gradient(circle at 30% 25%, var(--lavender-soft), var(--lavender-pale) 65%);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .hero-visual .icon-main { width: 56%; color: var(--ink); animation: float 6s ease-in-out infinite; }
+    [data-theme="dark"] .hero-visual .icon-main { color: var(--lavender-wash); }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+    .hero-stats { display: flex; gap: 34px; margin-top: 34px; flex-wrap: wrap; }
+    .hero-stats div { border-left: 2px solid var(--lavender-soft); padding-left: 12px; }
+    .hero-stats strong { display: block; font-family: 'Fraunces', serif; font-size: 22px; }
+    .hero-stats span { font-size: 12px; color: var(--text-muted); }
+
+    /* product grid */
+    .product-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 26px;
+    }
+    .card {
+      background: var(--surface); border-radius: var(--radius-m); overflow: hidden; border: 1px solid var(--border);
+      transition: transform var(--transition), box-shadow var(--transition); position: relative;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .product-visual {
+      aspect-ratio: 4/5; background: linear-gradient(155deg, var(--lavender-wash), var(--lavender-pale));
+      display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer; overflow: hidden;
+    }
+    .product-visual svg { width: 58%; color: var(--ink); transition: transform var(--transition); }
+    [data-theme="dark"] .product-visual svg { color: var(--lavender-wash); }
+    .card:hover .product-visual svg { transform: scale(1.08) rotate(-2deg); }
+    .wish-btn {
+      position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%; background: var(--surface);
+      border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; z-index: 2;
+      transition: transform var(--transition), background var(--transition);
+    }
+    .wish-btn svg { width: 16px; height: 16px; stroke: var(--ink); fill: none; stroke-width: 1.8; }
+    .wish-btn.active svg { fill: var(--lavender-deep); stroke: var(--lavender-deep); }
+    .tag {
+      position: absolute; top: 12px; left: 12px; background: var(--ink); color: var(--white); font-size: 10px; font-weight: 800;
+      letter-spacing: .06em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; z-index: 2;
+    }
+    .card-body { padding: 16px; }
+    .card-cat { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+    .card-name { font-family: 'Fraunces', serif; font-size: 17px; margin: 4px 0 6px; font-weight: 500; cursor: pointer; }
+    .card-price { font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+    .card-price del { color: var(--text-muted); font-weight: 500; margin-right: 6px; font-size: 13px; }
+    .size-row { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .size-chip {
+      border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; font-weight: 700;
+      background: var(--bg); transition: all var(--transition); cursor: pointer;
+    }
+    .size-chip.selected { background: var(--ink); color: var(--white); border-color: var(--ink); }
+    [data-theme="dark"] .size-chip.selected { background: var(--lavender-deep); color: var(--ink); border-color: var(--lavender-deep); }
+    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .card-actions .btn { flex: 1; padding: 11px 14px; font-size: 12px; min-width: 80px; }
+
+    /* reviews */
+    .review-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+    .review-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-m); padding: 26px; }
+    .stars { color: var(--lavender-deep); font-size: 14px; letter-spacing: 2px; margin-bottom: 12px; }
+    .review-card p { font-size: 14.5px; line-height: 1.7; color: var(--text-muted); margin-bottom: 16px; }
+    .reviewer { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 36px; height: 36px; border-radius: 50%; background: var(--lavender-soft); display: flex; align-items: center;
+      justify-content: center; font-family: 'Fraunces', serif; font-weight: 600; color: var(--lavender-deep-2); font-size: 14px;
+    }
+    .reviewer strong { font-size: 13.5px; display: block; }
+    .reviewer span { font-size: 11.5px; color: var(--text-muted); }
+
+    /* shop layout */
+    .shop-hero { padding: 50px 6vw 10px; }
+    .shop-layout {
+      display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 36px; padding: 0 6vw 80px; max-width: 1600px; margin: 0 auto;
+    }
+    .shop-main { min-width: 0; }
+    .filters {
+      align-self: start; position: sticky; top: 90px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-m); padding: 22px;
+    }
+    .filter-group { margin-bottom: 24px; }
+    .filter-group:last-child { margin-bottom: 0; }
+    .filter-group h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; font-weight: 800; }
+    .chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-chip {
+      border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: var(--bg); transition: all var(--transition); cursor: pointer;
+    }
+    .filter-chip.active { background: var(--ink); color: var(--white); border-color: var(--ink); }
+    [data-theme="dark"] .filter-chip.active { background: var(--lavender-deep); color: var(--ink); }
+    .filter-group input[type=range] { width: 100%; accent-color: var(--lavender-deep); }
+    .price-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .cat-tabs {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; overflow-x: auto; padding-bottom: 4px;
+    }
+    .cat-tab {
+      padding: 10px 20px; border-radius: 999px; border: 1.5px solid var(--border); font-weight: 700; font-size: 13px;
+      background: var(--surface); transition: all var(--transition); cursor: pointer; white-space: nowrap;
+    }
+    .cat-tab.active { background: var(--ink); color: var(--white); border-color: var(--ink); }
+    [data-theme="dark"] .cat-tab.active { background: var(--lavender-deep); color: var(--ink); }
+    .shop-toolbar {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;
+    }
+    .shop-toolbar select { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 8px; padding: 9px 12px; font-size: 13px; }
+    .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+    .filters-mobile-trigger { display: none; }
+
+    /* product detail */
+    .pd-layout {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding: 56px 6vw 80px; max-width: 1300px; margin: 0 auto;
+    }
+    .pd-visual { aspect-ratio: 4/5; border-radius: var(--radius-l); background: linear-gradient(155deg, var(--lavender-wash), var(--lavender-pale)); display: flex; align-items: center; justify-content: center; }
+    .pd-visual svg { width: 52%; color: var(--ink); }
+    .pd-swatches { display: flex; gap: 10px; margin-top: 16px; }
+    .swatch { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--border); cursor: pointer; transition: transform var(--transition); }
+    .swatch.selected { border-color: var(--ink); transform: scale(1.1); }
+    .pd-info .card-cat { font-size: 12px; }
+    .pd-info h1 { font-family: 'Fraunces', serif; font-size: 34px; font-weight: 500; margin: 6px 0 12px; }
+    .pd-price { font-size: 22px; font-weight: 700; margin-bottom: 18px; }
+    .pd-desc { color: var(--text-muted); line-height: 1.75; font-size: 14.5px; margin-bottom: 26px; }
+    .pd-block { margin-bottom: 26px; }
+    .pd-block h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-weight: 800; margin-bottom: 12px; }
+    .size-row-lg .size-chip { padding: 10px 16px; font-size: 13px; }
+    .qty-stepper {
+      display: inline-flex; align-items: center; border: 1.5px solid var(--border); border-radius: 999px; overflow: hidden;
+    }
+    .qty-stepper button { width: 38px; height: 38px; background: none; border: none; font-size: 17px; font-weight: 700; color: var(--text); cursor: pointer; }
+    .qty-stepper button:hover { background: var(--lavender-wash); }
+    .qty-stepper span { width: 36px; text-align: center; font-weight: 700; font-size: 14px; }
+    .pd-actions { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+    .pd-actions .btn { flex: 1; min-width: 160px; }
+    .trust-row { display: flex; gap: 22px; margin-top: 30px; flex-wrap: wrap; }
+    .trust-row div { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
+    .trust-row svg { width: 18px; height: 18px; stroke: var(--lavender-deep); fill: none; stroke-width: 1.8; }
+
+    /* cart */
+    .cart-layout {
+      display: grid; grid-template-columns: 1fr 360px; gap: 40px; padding: 56px 6vw 90px; max-width: 1300px; margin: 0 auto; align-items: start;
+    }
+    .cart-item {
+      display: grid; grid-template-columns: 90px 1fr auto; gap: 16px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--border);
+    }
+    .cart-item .product-visual { aspect-ratio: 1; border-radius: var(--radius-s); }
+    .cart-item .product-visual svg { width: 60%; }
+    .ci-info h4 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 16px; margin-bottom: 4px; }
+    .ci-info span { font-size: 12px; color: var(--text-muted); }
+    .ci-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .ci-price { font-weight: 700; }
+    .remove-link { font-size: 12px; color: var(--text-muted); text-decoration: underline; background: none; border: none; cursor: pointer; }
+    .remove-link:hover { color: var(--lavender-deep); }
+    .summary-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-m); padding: 26px; position: sticky; top: 90px; }
+    .summary-card h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 20px; margin-bottom: 18px; }
+    .summary-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 12px; color: var(--text-muted); }
+    .summary-row.total { color: var(--text); font-weight: 800; font-size: 17px; border-top: 1px solid var(--border); padding-top: 14px; margin-top: 6px; }
+    .promo-row { display: flex; gap: 8px; margin: 16px 0; }
+    .promo-row input { flex: 1; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; background: var(--bg); color: var(--text); font-size: 13px; }
+
+    /* auth */
+    .auth-wrap { display: flex; justify-content: center; padding: 70px 6vw 100px; }
+    .auth-card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-l); padding: 40px; box-shadow: var(--shadow); }
+    .auth-tabs { display: flex; background: var(--lavender-wash); border-radius: 999px; padding: 4px; margin-bottom: 28px; }
+    .auth-tab { flex: 1; text-align: center; padding: 10px; border-radius: 999px; font-weight: 700; font-size: 13px; transition: all var(--transition); cursor: pointer; }
+    .auth-tab.active { background: var(--ink); color: var(--white); }
+    [data-theme="dark"] .auth-tab.active { background: var(--lavender-deep); color: var(--ink); }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 7px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); }
+    .field input { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--bg); color: var(--text); font-size: 14px; outline: none; transition: border var(--transition); }
+    .field input:focus { border-color: var(--lavender-deep); }
+    .divider-or { display: flex; align-items: center; gap: 12px; margin: 22px 0; color: var(--text-muted); font-size: 12px; }
+    .divider-or::before, .divider-or::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .google-btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 12px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: var(--surface); font-weight: 700; font-size: 13.5px; color: var(--text); cursor: pointer;
+    }
+    .google-btn:hover { background: var(--lavender-wash); }
+    .auth-foot { text-align: center; margin-top: 20px; font-size: 12.5px; color: var(--text-muted); }
+
+    /* dashboard */
+    .dash-layout {
+      display: grid; grid-template-columns: 230px 1fr; gap: 36px; padding: 56px 6vw 90px; max-width: 1300px; margin: 0 auto;
+    }
+    .dash-nav { display: flex; flex-direction: column; gap: 4px; position: sticky; top: 90px; align-self: start; }
+    .dash-nav button {
+      text-align: left; padding: 12px 16px; border-radius: 10px; border: none; background: none; font-weight: 700; font-size: 13.5px;
+      color: var(--text-muted); transition: all var(--transition); cursor: pointer;
+    }
+    .dash-nav button.active, .dash-nav button:hover { background: var(--lavender-wash); color: var(--text); }
+    .dash-panel { display: none; }
+    .dash-panel.active { display: block; }
+    .order-row {
+      display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 12px; align-items: center; padding: 16px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius-s); margin-bottom: 12px; font-size: 13px;
+    }
+    .status-pill { padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; width: fit-content; }
+    .status-Delivered { background: #DCEFE1; color: #1E7A46; }
+    .status-Shipped { background: var(--lavender-wash); color: var(--lavender-deep-2); }
+    .status-Processing { background: #FBEFDD; color: #946A20; }
+    .status-Cancelled { background: #F7DEDE; color: #A13333; }
+    [data-theme="dark"] .status-Delivered { background: #1c3626; color: #7fd9a0; }
+    [data-theme="dark"] .status-Shipped { background: #332a52; color: #c7b3f5; }
+    [data-theme="dark"] .status-Processing { background: #3d3320; color: #e7c483; }
+    [data-theme="dark"] .status-Cancelled { background: #3d2222; color: #f0a0a0; }
+    .saved-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+    .settings-form { max-width: 460px; }
+
+    /* admin */
+    .admin-wrap { padding: 50px 6vw 100px; max-width: 1400px; margin: 0 auto; }
+    .admin-tabs {
+      display: flex; gap: 10px; margin-bottom: 30px; border-bottom: 1px solid var(--border); overflow-x: auto; padding-bottom: 2px;
+    }
+    .admin-tab { padding: 12px 4px; margin-right: 24px; font-weight: 700; font-size: 13.5px; color: var(--text-muted); border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; }
+    .admin-tab.active { color: var(--text); border-color: var(--lavender-deep); }
+    .admin-panel { display: none; }
+    .admin-panel.active { display: block; }
+    .admin-toolbar { display: flex; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-m); overflow: hidden; }
+    th, td { text-align: left; padding: 14px 16px; font-size: 13px; border-bottom: 1px solid var(--border); }
+    th { background: var(--lavender-wash); text-transform: uppercase; font-size: 11px; letter-spacing: .05em; font-weight: 800; }
+    tr:last-child td { border-bottom: none; }
+    td select { border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; background: var(--bg); color: var(--text); font-size: 12px; }
+    .icon-link { background: none; border: none; color: var(--lavender-deep); font-weight: 700; font-size: 12.5px; margin-right: 10px; cursor: pointer; }
+    .icon-link.danger { color: #c0524f; }
+    .role-badge { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; background: var(--lavender-wash); }
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(20, 16, 25, .5); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal { background: var(--surface); border-radius: var(--radius-m); padding: 32px; max-width: 480px; width: 100%; max-height: 88vh; overflow: auto; box-shadow: var(--shadow); }
+    .modal h3 { font-family: 'Fraunces', serif; font-size: 22px; margin-bottom: 20px; font-weight: 500; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 24px; }
+    .note-box { background: var(--lavender-wash); border-radius: var(--radius-s); padding: 16px 18px; font-size: 12.5px; color: var(--text-muted); line-height: 1.6; margin-bottom: 24px; }
+
+    /* footer */
+    footer { background: var(--ink); color: var(--lavender-wash); padding: 64px 6vw 30px; margin-top: 60px; }
+    [data-theme="dark"] footer { background: #0d0a12; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 40px; max-width: 1440px; margin: 0 auto; }
+    .footer-grid h5 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 16px; color: var(--white); }
+    .footer-grid a { display: block; color: var(--lavender-wash); opacity: .75; font-size: 13.5px; margin-bottom: 10px; transition: opacity var(--transition); cursor: pointer; }
+    .footer-grid a:hover { opacity: 1; }
+    .footer-logo { font-family: 'Fraunces', serif; font-size: 22px; color: var(--white); margin-bottom: 14px; }
+    .footer-grid p { color: var(--lavender-wash); opacity: .65; font-size: 13px; line-height: 1.7; max-width: 32ch; }
+    .newsletter { display: flex; margin-top: 16px; gap: 8px; }
+    .newsletter input { flex: 1; padding: 11px 14px; border-radius: 8px; border: none; font-size: 13px; }
+    .footer-bottom { max-width: 1440px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .12); display: flex; justify-content: space-between; font-size: 12px; opacity: .6; flex-wrap: wrap; gap: 10px; }
+
+    /* iOS bottom tab */
+    .ios-tabbar {
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 600;
+      background: color-mix(in srgb, var(--surface) 86%, transparent);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      padding: 7px 4px calc(6px + env(safe-area-inset-bottom));
+      justify-content: space-around; align-items: center;
+    }
+    .ios-tab {
+      display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: none;
+      color: var(--text-muted); font-size: 10px; font-weight: 700; letter-spacing: .01em;
+      padding: 4px 10px; min-width: 52px; min-height: 44px; position: relative; border-radius: 12px;
+      transition: color var(--transition), background var(--transition); cursor: pointer;
+    }
+    .ios-tab svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.7; transition: transform 180ms ease; }
+    .ios-tab.active { color: var(--lavender-deep); }
+    .ios-tab.active svg { transform: translateY(-1px) scale(1.06); }
+    .ios-tab:active { background: var(--lavender-wash); }
+    .ios-tab .tab-badge {
+      position: absolute; top: 0; right: 6px; background: var(--lavender-deep); color: var(--white); font-size: 9px; font-weight: 800;
+      min-width: 15px; height: 15px; border-radius: 999px; display: flex; align-items: center; justify-content: center; padding: 0 3px;
+    }
+    .scroll-x-clean { -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
+    .scroll-x-clean::-webkit-scrollbar { display: none; }
+
+    /* responsive */
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; padding-top: 30px; }
+      .hero-visual { order: -1; max-width: 380px; margin: 0 auto; }
+      .shop-layout, .pd-layout, .cart-layout, .dash-layout { grid-template-columns: 1fr; }
+      .filters { position: static; }
+      .dash-nav { flex-direction: row; overflow-x: auto; position: static; }
+      .summary-card { position: static; }
+    }
+    @media (max-width: 760px) {
+      .main-nav {
+        position: fixed; top: 0; left: -100%; width: 80%; height: 100vh; height: 100dvh; background: var(--surface); flex-direction: column;
+        padding: calc(90px + env(safe-area-inset-top)) 30px 30px; gap: 22px; transition: left var(--transition); z-index: 400; box-shadow: var(--shadow);
+        overflow-y: auto;
+      }
+      .main-nav.open { left: 0; }
+      .hamburger { display: flex; }
+      .search-wrap.open { max-width: 150px; }
+      .header-inner { gap: 6px; padding: 14px 4vw; }
+      .icon-btn { width: 36px; height: 36px; }
+      .section { padding: 48px 5vw; }
+      .section-head { margin-bottom: 30px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero { min-height: auto; padding: 24px 5vw 20px; gap: 26px; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+      .hero-stats { gap: 20px; flex-wrap: wrap; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .card-body { padding: 12px; }
+      .card-name { font-size: 15px; }
+      .card-actions .btn { padding: 10px 12px; font-size: 11.5px; }
+      .review-row { grid-template-columns: 1fr; }
+
+      .filters {
+        position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 750;
+        border-radius: 22px 22px 0 0; max-height: 78vh; overflow: auto;
+        transform: translateY(115%); transition: transform var(--transition);
+        box-shadow: 0 -12px 40px rgba(20, 16, 25, .25);
+        padding: 14px 22px calc(24px + env(safe-area-inset-bottom));
+      }
+      .filters.sheet-open { transform: translateY(0); }
+      .filters .sheet-handle { width: 38px; height: 4px; background: var(--border); border-radius: 99px; margin: 0 auto 16px; }
+      .filters-mobile-trigger { display: inline-flex !important; }
+      .filters-backdrop { display: none; position: fixed; inset: 0; background: rgba(20, 16, 25, .45); z-index: 700; }
+      .filters-backdrop.open { display: block; }
+      .cat-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+      .cat-tab { flex: 0 0 auto; }
+      .admin-tabs { flex-wrap: nowrap; overflow-x: auto; }
+      .admin-panel table { display: block; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+      .admin-toolbar { flex-direction: column; align-items: stretch; }
+      .admin-toolbar .btn { width: 100%; }
+
+      .modal-overlay { align-items: flex-end; padding: 0; }
+      .modal { border-radius: 22px 22px 0 0; max-width: 100%; width: 100%; max-height: 92vh; padding: 24px 22px calc(28px + env(safe-area-inset-bottom)); animation: sheetUp .3s cubic-bezier(.4, 0, .2, 1); }
+      .modal::before { content: ''; display: block; width: 38px; height: 4px; background: var(--border); border-radius: 99px; margin: 0 auto 18px; }
+      .form-row-2 { grid-template-columns: 1fr; }
+
+      .pd-layout { gap: 30px; padding: 34px 5vw 40px; }
+      .pd-info h1 { font-size: 26px; }
+      .pd-actions .btn { min-width: 100%; }
+
+      .cart-layout { padding: 34px 5vw 40px; gap: 26px; }
+      .dash-layout { padding: 34px 5vw 40px; }
+      .dash-nav { gap: 6px; }
+      .order-row { grid-template-columns: 1fr; text-align: left; gap: 8px; }
+      .saved-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+      .ios-tabbar { display: flex; }
+      body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+      footer { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+    }
+    @keyframes sheetUp { from { transform: translateY(40px); opacity: .6; } to { transform: translateY(0); opacity: 1; } }
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .cart-item { grid-template-columns: 64px 1fr; }
+      .ci-right { grid-column: 1/-1; flex-direction: row; justify-content: space-between; align-items: center; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .saved-grid { grid-template-columns: 1fr 1fr; }
+      .hero-copy h1 { font-size: clamp(30px, 9vw, 40px); }
+      .auth-card { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body data-theme="light">
+
+<div id="toast-container"></div>
+<div class="filters-backdrop" id="filtersBackdrop" onclick="closeFilterSheet()"></div>
+
+<!-- iOS bottom tab -->
+<nav class="ios-tabbar" id="iosTabbar">
+  <button class="ios-tab active" data-tab="home" onclick="showView('home')">
+    <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-6h4v6"/></svg>
+    Home
+  </button>
+  <button class="ios-tab" data-tab="shop" onclick="openShop()">
+    <svg viewBox="0 0 24 24"><path d="M6 8h12l-1.2 12.5a1 1 0 0 1-1 .9H8.2a1 1 0 0 1-1-.9L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+    Shop
+  </button>
+  <button class="ios-tab" data-tab="cart" onclick="showView('cart')">
+    <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1.3"/><circle cx="19" cy="21" r="1.3"/><path d="M2 3h2l2.6 12.6a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/></svg>
+    Bag
+    <span class="tab-badge" id="tabCartBadge" style="display:none;">0</span>
+  </button>
+  <button class="ios-tab" data-tab="saved" onclick="goToSaved()">
+    <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-10-9.3C.5 8 2 4 6 4c2.2 0 3.7 1.2 6 3.6C14.3 5.2 15.8 4 18 4c4 0 5.5 4 4 7.7C19.5 16.3 12 21 12 21z"/></svg>
+    Saved
+    <span class="tab-badge" id="tabWishBadge" style="display:none;">0</span>
+  </button>
+  <button class="ios-tab" data-tab="account" onclick="onAccountClick()">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 5-6 8-6s6.5 1.5 8 6"/></svg>
+    Account
+  </button>
+</nav>
+
+<!-- banner -->
+<div class="banner" id="discountBanner">
+  Free shipping over $150 &nbsp;·&nbsp; Use code <b>LAVENDER15</b> for 15% off your first order
+  <button id="bannerClose" onclick="document.getElementById('discountBanner').classList.add('hidden')">×</button>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="hamburger" id="hamburgerBtn" onclick="document.getElementById('mainNav').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="logo" onclick="showView('home')">Lavender <span>Clothing</span></a>
+    <nav class="main-nav" id="mainNav">
+      <a onclick="closeNavAnd(()=>showView('home'))">Home</a>
+      <a onclick="closeNavAnd(()=>openShop())">Shop All</a>
+      <a onclick="closeNavAnd(()=>openShop('Dresses'))">Dresses</a>
+      <a onclick="closeNavAnd(()=>openShop('Tops'))">Tops</a>
+      <a onclick="closeNavAnd(()=>openShop('Skirts'))">Skirts</a>
+      <a onclick="closeNavAnd(()=>openShop('Jeans'))">Jeans</a>
+      <a onclick="closeNavAnd(()=>openShop('Accessories'))">Accessories</a>
+    </nav>
+    <div class="header-actions">
+      <div class="search-wrap" id="searchWrap">
+        <input type="text" id="searchInput" placeholder="Search products…" oninput="onGlobalSearch(this.value)"/>
+      </div>
+      <button class="icon-btn" onclick="toggleSearch()" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn" onclick="showView('dashboard')" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-10-9.3C.5 8 2 4 6 4c2.2 0 3.7 1.2 6 3.6C14.3 5.2 15.8 4 18 4c4 0 5.5 4 4 7.7C19.5 16.3 12 21 12 21z"/></svg>
+        <span class="badge" id="wishBadge">0</span>
+      </button>
+      <button class="icon-btn" onclick="showView('cart')" aria-label="Cart">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1.3"/><circle cx="19" cy="21" r="1.3"/><path d="M2 3h2l2.6 12.6a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/></svg>
+        <span class="badge" id="cartBadge">0</span>
+      </button>
+      <button class="icon-btn" onclick="onAccountClick()" aria-label="Account">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 5-6 8-6s6.5 1.5 8 6"/></svg>
+      </button>
+      <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle theme" id="themeBtn">
+        <svg viewBox="0 0 24 24" id="themeIcon"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="app">
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">The Atelier Edit — Spring / Summer</span>
+        <h1 class="serif">Elegant Fashion for <em>Every</em> Woman</h1>
+        <p>Considered silhouettes cut from soft, breathable fabric in a palette of lavender, ivory and ink. Designed in small batches, made to be worn for years — not just a season.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="openShop()">Shop the Edit</button>
+          <button class="btn btn-outline" onclick="openShop('Dresses')">View Dresses</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12k+</strong><span>Women Dressed</span></div>
+          <div><strong>4.9/5</strong><span>Average Rating</span></div>
+          <div><strong>48hr</strong><span>Dispatch Time</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="icon-main serif" id="heroIcon"></div>
+      </div>
+    </div>
+    <div class="tape"></div>
+    <div class="section">
+      <div class="section-head">
+        <span class="eyebrow">Featured</span>
+        <h2 class="serif">This Week's Favorites</h2>
+        <p>Hand-picked pieces our stylists keep reaching for — the ones that go from studio to dinner without a second thought.</p>
+      </div>
+      <div class="product-grid" id="featuredGrid"></div>
+    </div>
+    <div class="tape"></div>
+    <div class="section">
+      <div class="section-head">
+        <span class="eyebrow">Just Landed</span>
+        <h2 class="serif">New Arrivals</h2>
+        <p>Fresh off the atelier floor. Limited runs — once they're gone, they don't come back.</p>
+      </div>
+      <div class="product-grid" id="newArrivalsGrid"></div>
+    </div>
+    <div class="tape"></div>
+    <div class="section">
+      <div class="section-head">
+        <span class="eyebrow">Fan Favorites</span>
+        <h2 class="serif">Best Sellers</h2>
+        <p>The wardrobe staples our community reorders again and again.</p>
+      </div>
+      <div class="product-grid" id="bestSellersGrid"></div>
+    </div>
+    <div class="tape"></div>
+    <div class="section">
+      <div class="section-head">
+        <span class="eyebrow">In Their Words</span>
+        <h2 class="serif">From Our Circle</h2>
+        <p>Real notes from women who wear Lavender Clothing.</p>
+      </div>
+      <div class="review-row" id="reviewsRow"></div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section id="view-shop" class="view">
+    <div class="shop-hero">
+      <span class="eyebrow">Full Collection</span>
+      <h2 class="serif" style="font-size:clamp(28px,4vw,42px);font-weight:500;">Shop All</h2>
+    </div>
+    <div class="shop-layout">
+      <aside class="filters" id="filtersPanel">
+        <div class="sheet-handle"></div>
+        <div class="filter-group">
+          <h4>Category</h4>
+          <div class="chip-list" id="filterCategory"></div>
+        </div>
+        <div class="filter-group">
+          <h4>Size</h4>
+          <div class="chip-list" id="filterSize"></div>
+        </div>
+        <div class="filter-group">
+          <h4>Max Price — <span id="priceVal">$220</span></h4>
+          <input type="range" min="20" max="220" value="220" id="priceRange" oninput="onFilterChange()"/>
+          <div class="price-labels"><span>$20</span><span>$220</span></div>
+        </div>
+        <button class="btn btn-outline btn-block btn-sm" onclick="resetFilters()">Clear Filters</button>
+        <button class="btn btn-primary btn-block btn-sm filters-mobile-trigger" style="margin-top:10px;" onclick="closeFilterSheet()">Show Results</button>
+      </aside>
+      <div class="shop-main">
+        <div class="cat-tabs scroll-x-clean" id="catTabs"></div>
+        <div class="shop-toolbar">
+          <button class="btn btn-outline btn-sm filters-mobile-trigger" onclick="openFilterSheet()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+            Filters
+          </button>
+          <span id="resultsCount" style="font-size:13px;color:var(--text-muted);"></span>
+          <select id="sortSelect" onchange="onFilterChange()">
+            <option value="featured">Sort: Featured</option>
+            <option value="priceLow">Price: Low to High</option>
+            <option value="priceHigh">Price: High to Low</option>
+            <option value="newest">Newest</option>
+          </select>
+        </div>
+        <div class="product-grid" id="shopGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT DETAIL -->
+  <section id="view-product" class="view">
+    <div class="pd-layout" id="pdLayout"></div>
+  </section>
+
+  <!-- CART -->
+  <section id="view-cart" class="view">
+    <div class="cart-layout">
+      <div>
+        <h2 class="serif" style="font-size:28px;font-weight:500;margin-bottom:8px;">Your Bag</h2>
+        <p style="color:var(--text-muted);font-size:13.5px;margin-bottom:10px;" id="cartCountLabel"></p>
+        <div id="cartItems"></div>
+      </div>
+      <div class="summary-card">
+        <h3>Order Summary</h3>
+        <div class="summary-row"><span>Subtotal</span><span id="sumSubtotal">$0.00</span></div>
+        <div class="summary-row"><span>Shipping</span><span id="sumShipping">$0.00</span></div>
+        <div class="summary-row" id="sumDiscountRow" style="display:none;"><span>Discount</span><span id="sumDiscount">-$0.00</span></div>
+        <div class="promo-row">
+          <input type="text" id="promoInput" placeholder="Discount code"/>
+          <button class="btn btn-outline btn-sm" onclick="applyPromo()">Apply</button>
+        </div>
+        <div class="summary-row total"><span>Total</span><span id="sumTotal">$0.00</span></div>
+        <button class="btn btn-primary btn-block" style="margin-top:20px;" onclick="checkout()">Secure Checkout</button>
+        <div class="trust-row" style="margin-top:18px;">
+          <div><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> SSL Encrypted</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="view-login" class="view">
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <div class="auth-tab active" id="tabLogin" onclick="setAuthTab('login')">Log In</div>
+          <div class="auth-tab" id="tabSignup" onclick="setAuthTab('signup')">Sign Up</div>
+        </div>
+        <div id="authTitle">
+          <span class="eyebrow">Welcome Back</span>
+          <h2 class="serif" style="font-size:24px;font-weight:500;margin-bottom:22px;">Log in to your account</h2>
+        </div>
+        <form id="authForm" onsubmit="handleAuth(event)">
+          <div class="field" id="nameField" style="display:none;">
+            <label>Full Name</label>
+            <input type="text" id="authName" placeholder="Jane Doe"/>
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="email" id="authEmail" placeholder="you@example.com" required/>
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" id="authPassword" placeholder="••••••••" required minlength="6"/>
+          </div>
+          <p id="authError" style="color:#C0392B;font-size:12.5px;margin:-6px 0 14px;display:none;"></p>
+          <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn">Log In</button>
+        </form>
+        <p class="auth-foot" id="forgotPasswordRow" style="margin-top:10px;"><a onclick="forgotPassword()" style="color:var(--lavender-deep);font-weight:700;">Forgot password?</a></p>
+
+        <div class="divider-or">or continue with</div>
+        <button class="google-btn" onclick="googleSignIn()">
+          <svg width="16" height="16" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.4 0 6.4 1.2 8.8 3.5l6.5-6.5C35.3 2.5 30 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.6 5.9C12.1 13 17.5 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.6c-.5 3-2.2 5.5-4.7 7.2l7.3 5.7c4.3-4 6.8-9.9 6.8-17.4z"/><path fill="#FBBC05" d="M10.2 19.1a14.5 14.5 0 0 0 0 9.8l-7.6 5.9a24 24 0 0 1 0-21.6l7.6 5.9z"/><path fill="#34A853" d="M24 48c6 0 11.3-2 15-5.4l-7.3-5.7c-2 1.4-4.7 2.2-7.7 2.2-6.5 0-12-4.4-13.9-10.3l-7.6 5.9C6.5 42.6 14.6 48 24 48z"/></svg>
+          Continue with Google
+        </button>
+        <p class="auth-foot" id="authFoot">New here? <a onclick="setAuthTab('signup')" style="color:var(--lavender-deep);font-weight:700;">Create an account</a></p>
+        <div class="note-box" style="margin-top:20px;margin-bottom:0;">Accounts are powered by Firebase Authentication — your email/password or Google sign-in is real and persists across visits.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="view-dashboard" class="view">
+    <div class="dash-layout">
+      <nav class="dash-nav scroll-x-clean">
+        <button class="active" data-panel="orders" onclick="setDashTab('orders')">Order History</button>
+        <button data-panel="saved" onclick="setDashTab('saved')">Saved Items</button>
+        <button data-panel="settings" onclick="setDashTab('settings')">Account Settings</button>
+      </nav>
+      <div>
+        <div class="dash-panel active" id="panel-orders">
+          <h2 class="serif" style="font-size:24px;font-weight:500;margin-bottom:20px;">Order History</h2>
+          <div id="ordersList"></div>
+        </div>
+        <div class="dash-panel" id="panel-saved">
+          <h2 class="serif" style="font-size:24px;font-weight:500;margin-bottom:20px;">Saved Items</h2>
+          <div class="saved-grid" id="savedGrid"></div>
+        </div>
+        <div class="dash-panel" id="panel-settings">
+          <h2 class="serif" style="font-size:24px;font-weight:500;margin-bottom:20px;">Account Settings</h2>
+          <form class="settings-form" onsubmit="saveSettings(event)">
+            <div class="field"><label>Full Name</label><input type="text" id="setName" value="Jane Doe"/></div>
+            <div class="field"><label>Email</label><input type="email" id="setEmail" value="jane@example.com"/></div>
+            <div class="field"><label>Shipping Address</label><input type="text" id="setAddress" placeholder="123 Studio Lane, Los Angeles, CA"/></div>
+            <div class="field"><label>New Password</label><input type="password" placeholder="Leave blank to keep current"/></div>
+            <button class="btn btn-primary" type="submit">Save Changes</button>
+          </form>
+          <button class="btn btn-outline btn-block" style="margin-top:14px;" onclick="logOut()">Log Out</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="view-admin" class="view">
+    <div class="admin-wrap">
+      <span class="eyebrow">Store Management</span>
+      <h2 class="serif" style="font-size:28px;font-weight:500;margin-bottom:24px;">Admin Panel</h2>
+      <div class="note-box">Prototype mode — product, order and user changes are stored in memory for this session only. Connect Firebase or another backend to persist data.</div>
+      <div class="admin-tabs scroll-x-clean">
+        <div class="admin-tab active" onclick="setAdminTab('products')">Products</div>
+        <div class="admin-tab" onclick="setAdminTab('orders')">Orders</div>
+        <div class="admin-tab" onclick="setAdminTab('users')">Users</div>
+      </div>
+      <div class="admin-panel active" id="admin-products">
+        <div class="admin-toolbar">
+          <span style="color:var(--text-muted);font-size:13px;" id="adminProductCount"></span>
+          <button class="btn btn-primary btn-sm" onclick="openProductModal()">+ Add Product</button>
+        </div>
+        <table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+        <tbody id="adminProductsTable"></tbody></table>
+      </div>
+      <div class="admin-panel" id="admin-orders">
+        <table><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr></thead>
+        <tbody id="adminOrdersTable"></tbody></table>
+      </div>
+      <div class="admin-panel" id="admin-users">
+        <table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Actions</th></tr></thead>
+        <tbody id="adminUsersTable"></tbody></table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Product Modal -->
+<div class="modal-overlay" id="productModalOverlay">
+  <div class="modal">
+    <h3 id="productModalTitle">Add Product</h3>
+    <form onsubmit="submitProductModal(event)">
+      <input type="hidden" id="pmId"/>
+      <div class="field"><label>Product Name</label><input type="text" id="pmName" required/></div>
+      <div class="form-row-2">
+        <div class="field"><label>Category</label>
+          <select id="pmCategory" style="width:100%;border:1px solid var(--border);border-radius:10px;padding:12px;background:var(--bg);color:var(--text);">
+            <option>Dresses</option><option>Tops</option><option>Skirts</option><option>Jeans</option><option>Accessories</option>
+          </select>
+        </div>
+        <div class="field"><label>Price ($)</label><input type="number" id="pmPrice" min="1" step="0.01" required/></div>
+      </div>
+      <div class="form-row-2">
+        <div class="field"><label>Stock</label><input type="number" id="pmStock" min="0" required/></div>
+        <div class="field"><label>Sizes (comma sep.)</label><input type="text" id="pmSizes" value="XS,S,M,L,XL"/></div>
+      </div>
+      <div class="field"><label>Description</label><input type="text" id="pmDesc" placeholder="Short description"/></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-block" onclick="closeProductModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-block">Save Product</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo serif">Lavender Clothing</div>
+      <p>Elegant fashion for every woman — thoughtfully designed, sustainably made, delivered to your door.</p>
+      <div class="newsletter">
+        <input type="email" placeholder="Your email"/>
+        <button class="btn btn-primary btn-sm" onclick="event.preventDefault();showToast('Thanks for subscribing 🤍')">Join</button>
+      </div>
+    </div>
+    <div>
+      <h5>Shop</h5>
+      <a onclick="openShop('Dresses')">Dresses</a>
+      <a onclick="openShop('Tops')">Tops</a>
+      <a onclick="openShop('Skirts')">Skirts</a>
+      <a onclick="openShop('Jeans')">Jeans</a>
+      <a onclick="openShop('Accessories')">Accessories</a>
+    </div>
+    <div>
+      <h5>Account</h5>
+      <a onclick="showView('login')">Log In / Sign Up</a>
+      <a onclick="showView('dashboard')">My Dashboard</a>
+      <a onclick="showView('cart')">My Bag</a>
+      <a onclick="showView('admin')">Admin Panel</a>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <a>hello@lavenderclothing.com</a>
+      <a>+1 (800) 555‑0142</a>
+      <a>Los Angeles, CA</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Lavender Clothing. All rights reserved.</span>
+    <span>Design prototype — not a live store.</span>
+  </div>
+</footer>
+
+<script>
+  // ===== ICONS =====
+  const ICONS = {
+    dress: `<svg viewBox="0 0 160 220" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M50,15 Q80,0 110,15 L118,46 Q108,52 100,49 L100,60 Q136,92 141,206 L19,206 Q24,92 60,60 L60,49 Q52,52 42,46 Z"/><path d="M65,15 Q80,26 95,15" stroke-opacity=".5"/></svg>`,
+    top: `<svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M40,28 L28,14 Q80,-6 132,14 L120,28 L138,58 L112,70 L106,150 L54,150 L48,70 L22,58 Z"/><path d="M62,14 Q80,30 98,14" stroke-opacity=".5"/></svg>`,
+    skirt: `<svg viewBox="0 0 160 175" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M44,12 L116,12 L116,26 L44,26 Z"/><path d="M44,26 L116,26 L134,158 Q80,176 26,158 Z"/></svg>`,
+    jeans: `<svg viewBox="0 0 160 215" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M42,10 Q80,-2 118,10 L124,30 L36,30 Z"/><path d="M36,30 L33,100 L22,205 L58,205 L72,100 L80,100 L88,205 L124,205 L113,100 L124,30 Z"/><path d="M80,100 L80,205" stroke-opacity=".4"/></svg>`,
+    bag: `<svg viewBox="0 0 160 190" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32,68 L128,68 L118,182 L42,182 Z"/><path d="M58,68 Q58,18 80,18 Q102,18 102,68" /><path d="M32,90 L128,90" stroke-opacity=".4"/></svg>`,
+    sunglasses: `<svg viewBox="0 0 200 140" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="52" width="66" height="46" rx="14"/><rect x="116" y="52" width="66" height="46" rx="14"/><path d="M84,66 Q100,58 116,66"/><path d="M18,66 L2,58"/><path d="M182,66 L198,58"/></svg>`,
+    necklace: `<svg viewBox="0 0 200 150" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M40,20 Q100,90 160,20" stroke-dasharray="2 9"/><path d="M92,86 L100,74 L108,86 L100,112 Z" fill="currentColor" stroke="none"/></svg>`,
+    heels: `<svg viewBox="0 0 200 140" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20,70 Q20,50 45,48 L120,44 Q140,44 150,60 L170,70 L170,86 L30,90 Q20,88 20,70 Z"/><path d="M170,86 L182,132 L162,132 Z"/><path d="M45,48 L40,88" stroke-opacity=".4"/></svg>`
+  };
+  const CAT_ICONS = { Dresses:['dress'], Tops:['top'], Skirts:['skirt'], Jeans:['jeans'], Accessories:['bag','sunglasses','necklace','heels'] };
+  function iconFor(cat, seed){ const arr = CAT_ICONS[cat]||['bag']; return ICONS[arr[seed % arr.length]]; }
+  document.getElementById('heroIcon').innerHTML = ICONS.dress;
+
+  // ===== PRODUCTS =====
+  const COLORWAYS = ['#D9CBF0','#EDE6F8','#18141F','#FFFFFF','#B8A0DE'];
+  const PRODUCTS = [
+    {id:1,name:'Whisper Wrap Dress',category:'Dresses',price:128,oldPrice:158,desc:'A fluid, bias-cut wrap dress in butter-soft lavender crepe. Self-tie waist, midi length, fully lined.',sizes:['XS','S','M','L','XL'],tags:['featured','bestseller'],stock:24,date:'2026-05-01'},
+    {id:2,name:'Ivory Bloom Midi',category:'Dresses',price:142,desc:'A structured midi with a delicate floral jacquard and covered buttons down the bodice.',sizes:['XS','S','M','L'],tags:['new'],stock:14,date:'2026-06-10'},
+    {id:3,name:'Twilight Slip Dress',category:'Dresses',price:98,desc:'Bias-cut silk-touch slip with adjustable straps — the effortless evening staple.',sizes:['XS','S','M','L','XL'],tags:['bestseller'],stock:31,date:'2026-04-12'},
+    {id:4,name:'Petal Puff-Sleeve Dress',category:'Dresses',price:135,desc:'Romantic puff sleeves meet a fitted lavender bodice and softly gathered skirt.',sizes:['S','M','L'],tags:['new','featured'],stock:9,date:'2026-06-18'},
+    {id:5,name:'Cloudline Blouse',category:'Tops',price:64,oldPrice:78,desc:'An airy georgette blouse with a soft tie neck and dropped shoulder seam.',sizes:['XS','S','M','L','XL'],tags:['featured'],stock:40,date:'2026-03-22'},
+    {id:6,name:'Studio Rib Tank',category:'Tops',price:38,desc:'Second-skin ribbed tank in a heavyweight cotton blend that keeps its shape wash after wash.',sizes:['XS','S','M','L'],tags:['bestseller'],stock:60,date:'2026-02-14'},
+    {id:7,name:'Lilac Silk Cami',category:'Tops',price:54,desc:'A weightless silk-touch camisole cut on the bias for a fluid, flattering drape.',sizes:['XS','S','M','L','XL'],tags:['new'],stock:22,date:'2026-06-05'},
+    {id:8,name:'Sculpt Wrap Top',category:'Tops',price:58,desc:'A fitted wrap top with soft ruching at the waist — pairs beautifully with denim or a midi.',sizes:['S','M','L'],tags:[],stock:17,date:'2026-05-20'},
+    {id:9,name:'Amelie Pleated Skirt',category:'Skirts',price:88,desc:'Fine knife pleats catch the light with every step; finished with a hidden side zip.',sizes:['XS','S','M','L'],tags:['featured','bestseller'],stock:19,date:'2026-04-01'},
+    {id:10,name:'Ink Tulip Skirt',category:'Skirts',price:76,desc:'A tulip-hem mini in structured ink twill with a hidden back zip closure.',sizes:['XS','S','M','L','XL'],tags:['new'],stock:12,date:'2026-06-14'},
+    {id:11,name:'Soft Wrap Midi Skirt',category:'Skirts',price:92,desc:'An adjustable wrap-front midi skirt in brushed lavender twill for effortless layering.',sizes:['S','M','L'],tags:[],stock:8,date:'2026-05-11'},
+    {id:12,name:'Prairie A-Line Skirt',category:'Skirts',price:82,oldPrice:104,desc:'A relaxed A-line silhouette with topstitched seams and deep front pockets.',sizes:['XS','S','M','L','XL'],tags:['bestseller'],stock:26,date:'2026-03-08'},
+    {id:13,name:'High-Rise Straight Jean',category:'Jeans',price:96,desc:'A rigid-recycled denim straight leg with a clean, uncropped hem and high rise.',sizes:['24','25','26','27','28','29','30'],tags:['bestseller','featured'],stock:33,date:'2026-02-28'},
+    {id:14,name:'Wide-Leg Ivory Jean',category:'Jeans',price:104,desc:'A soft-washed ivory wide-leg jean with a fluid drape from hip to hem.',sizes:['24','25','26','27','28','29'],tags:['new'],stock:11,date:'2026-06-08'},
+    {id:15,name:'Onyx Slim Jean',category:'Jeans',price:92,desc:'A stretch-recycled slim jean in deep onyx wash that holds its shape all day.',sizes:['24','25','26','27','28','29','30'],tags:[],stock:20,date:'2026-04-19'},
+    {id:16,name:'Cropped Straight Jean',category:'Jeans',price:88,desc:'An ankle-cropped straight leg with a raw hem finish, cut from mid-weight denim.',sizes:['25','26','27','28','29'],tags:['featured'],stock:15,date:'2026-05-25'},
+    {id:17,name:'Atelier Tote',category:'Accessories',price:118,desc:'A structured lavender-leather tote with an interior zip pocket and magnetic close.',sizes:['One Size'],tags:['bestseller','featured'],stock:18,date:'2026-03-15'},
+    {id:18,name:'Mirage Sunglasses',category:'Accessories',price:48,desc:'Oversized acetate sunglasses in a soft lilac tortoise with UV400 lenses.',sizes:['One Size'],tags:['new'],stock:45,date:'2026-06-20'},
+    {id:19,name:'Thread Pendant Necklace',category:'Accessories',price:42,desc:'A delicate gold-fill chain with a hand-set lavender glass pendant.',sizes:['One Size'],tags:[],stock:29,date:'2026-05-05'},
+    {id:20,name:'Ribbon Strap Heel',category:'Accessories',price:112,oldPrice:135,desc:'A slender kitten heel with a wraparound satin ribbon lace, ivory finish.',sizes:['6','6.5','7','7.5','8','8.5','9'],tags:['bestseller'],stock:13,date:'2026-04-30'},
+  ];
+  PRODUCTS.forEach((p,i)=>{ p.iconSeed=i; p.icon=iconFor(p.category,i); });
+
+  // ===== STATE =====
+  let currentUid = null;
+  let state = {
+    cart: [],
+    wishlist: new Set(),
+    loggedIn: false,
+    userName: '',
+    userEmail: '',
+    currentProductId: null,
+    shop: { category:'All', sizes:new Set(), maxPrice:220, sort:'featured', query:'' },
+    selectedSize: {},
+    pdSize: null, pdQty:1,
+    theme:'light'
+  };
+  // Orders and the admin user list are now loaded live from Firebase (see dbListenOrders /
+  // dbListenAllUsers below); these start empty and populate once the database responds.
+  let allOrders = [];
+  let ADMIN_USERS = [];
+
+  // ===== UTILITY =====
+  function fmt(n){ return '$'+n.toFixed(2); }
+  function showToast(msg){
+    const c = document.getElementById('toast-container');
+    const t = document.createElement('div'); t.className='toast'; t.textContent=msg;
+    c.appendChild(t); setTimeout(()=>t.remove(), 3000);
+  }
+  function closeNavAnd(fn){ document.getElementById('mainNav').classList.remove('open'); fn(); }
+  function toggleSearch(){
+    const w = document.getElementById('searchWrap'); w.classList.toggle('open');
+    if(w.classList.contains('open')) document.getElementById('searchInput').focus();
+  }
+  function onGlobalSearch(v){ state.shop.query = v; if(v.trim()) openShop(); renderShop(); }
+
+  // ===== VIEW ROUTING =====
+  function showView(name){
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    document.getElementById('view-'+name).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+    document.getElementById('mainNav').classList.remove('open');
+    closeFilterSheet();
+    if(name==='cart') renderCart();
+    if(name==='dashboard') renderDashboard();
+    if(name==='admin') renderAdmin();
+    const tabMap = {home:'home', shop:'shop', product:'shop', cart:'cart', login:'account', dashboard:'account'};
+    setActiveTab(tabMap[name] || null);
+  }
+  function onAccountClick(){ showView(state.loggedIn ? 'dashboard' : 'login'); }
+  function goToSaved(){ showView('dashboard'); setDashTab('saved'); setActiveTab('saved'); }
+  function setActiveTab(tab){
+    document.querySelectorAll('.ios-tab').forEach(b=>b.classList.toggle('active', tab && b.dataset.tab===tab));
+  }
+  function openFilterSheet(){ document.getElementById('filtersPanel').classList.add('sheet-open'); document.getElementById('filtersBackdrop').classList.add('open'); }
+  function closeFilterSheet(){ document.getElementById('filtersPanel').classList.remove('sheet-open'); document.getElementById('filtersBackdrop').classList.remove('open'); }
+
+  // ===== HOME RENDER =====
+  function productCard(p){
+    const wished = state.wishlist.has(p.id);
+    const sel = state.selectedSize[p.id] || p.sizes[0];
+    const tagLabel = p.tags.includes('new') ? 'New' : (p.tags.includes('bestseller') ? 'Best Seller' : '');
+    return `<div class="card">
+      <div class="product-visual" onclick="openProduct(${p.id})">
+        ${tagLabel ? `<span class="tag">${tagLabel}</span>` : ''}
+        <button class="wish-btn ${wished?'active':''}" onclick="event.stopPropagation();toggleWishlist(${p.id})">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-10-9.3C.5 8 2 4 6 4c2.2 0 3.7 1.2 6 3.6C14.3 5.2 15.8 4 18 4c4 0 5.5 4 4 7.7C19.5 16.3 12 21 12 21z"/></svg>
+        </button>
+        ${p.icon}
+      </div>
+      <div class="card-body">
+        <span class="card-cat">${p.category}</span>
+        <h3 class="card-name" onclick="openProduct(${p.id})">${p.name}</h3>
+        <div class="card-price">${p.oldPrice?`<del>${fmt(p.oldPrice)}</del>`:''}${fmt(p.price)}</div>
+        <div class="size-row">${p.sizes.slice(0,5).map(s=>`<span class="size-chip ${s===sel?'selected':''}" onclick="event.stopPropagation();selectCardSize(${p.id},'${s}')">${s}</span>`).join('')}</div>
+        <div class="card-actions">
+          <button class="btn btn-primary" onclick="addToCart(${p.id}, '${sel}', 1)">Add to Cart</button>
+        </div>
+      </div>
+    </div>`;
+  }
+  function selectCardSize(id, size){ state.selectedSize[id]=size; renderAllProductGrids(); }
+  function renderAllProductGrids(){
+    document.getElementById('featuredGrid').innerHTML = PRODUCTS.filter(p=>p.tags.includes('featured')).map(productCard).join('');
+    document.getElementById('newArrivalsGrid').innerHTML = [...PRODUCTS].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,4).map(productCard).join('');
+    document.getElementById('bestSellersGrid').innerHTML = PRODUCTS.filter(p=>p.tags.includes('bestseller')).map(productCard).join('');
+    renderShop();
+  }
+  const REVIEWS = [
+    {name:'Camille R.', initials:'CR', role:'Verified Buyer', stars:5, text:'The Whisper Wrap Dress is unbelievably soft and the fit is exactly true to size. I get compliments every time I wear it.'},
+    {name:'Hana K.', initials:'HK', role:'Verified Buyer', stars:5, text:'Finally a brand that does lavender without looking childish. Elegant, grown-up, and the fabric quality is genuinely premium.'},
+    {name:'Sofia M.', initials:'SM', role:'Verified Buyer', stars:4, text:'Shipping was fast and the packaging alone felt like a gift. The wide-leg jeans are now in permanent rotation.'},
+  ];
+  document.getElementById('reviewsRow').innerHTML = REVIEWS.map(r=>`
+    <div class="review-card">
+      <div class="stars">${'★★★★★'.slice(0,r.stars)}${'☆☆☆☆☆'.slice(0,5-r.stars)}</div>
+      <p>"${r.text}"</p>
+      <div class="reviewer"><div class="avatar">${r.initials}</div><div><strong>${r.name}</strong><span>${r.role}</span></div></div>
+    </div>`).join('');
+
+  // ===== WISHLIST / CART =====
+  function debounce(fn, wait){
+    let t;
+    return function(...args){ clearTimeout(t); t = setTimeout(()=>fn(...args), wait); };
+  }
+  const persistCart = debounce(()=>{ if(state.loggedIn && window.dbSaveCart) window.dbSaveCart(currentUid, state.cart); }, 500);
+  const persistWishlist = debounce(()=>{ if(state.loggedIn && window.dbSaveWishlist) window.dbSaveWishlist(currentUid, Array.from(state.wishlist)); }, 500);
+  function toggleWishlist(id){
+    if(state.wishlist.has(id)){ state.wishlist.delete(id); showToast('Removed from wishlist'); }
+    else { state.wishlist.add(id); showToast('Added to wishlist ♡'); }
+    updateBadges(); renderAllProductGrids(); if(document.getElementById('view-dashboard').classList.contains('active')) renderDashboard();
+    persistWishlist();
+  }
+  function addToCart(id, size, qty){
+    const existing = state.cart.find(c=>c.id===id && c.size===size);
+    if(existing) existing.qty += qty; else state.cart.push({id, size, qty});
+    updateBadges(); showToast('Added to bag');
+    if(document.getElementById('view-cart').classList.contains('active')) renderCart();
+    persistCart();
+  }
+  function updateBadges(){
+    const cartCount = state.cart.reduce((s,c)=>s+c.qty,0);
+    const wishCount = state.wishlist.size;
+    document.getElementById('cartBadge').textContent = cartCount;
+    document.getElementById('wishBadge').textContent = wishCount;
+    const tabCart = document.getElementById('tabCartBadge');
+    const tabWish = document.getElementById('tabWishBadge');
+    tabCart.textContent = cartCount; tabCart.style.display = cartCount ? 'flex' : 'none';
+    tabWish.textContent = wishCount; tabWish.style.display = wishCount ? 'flex' : 'none';
+  }
+
+  // ===== SHOP =====
+  const CATS = ['All','Dresses','Tops','Skirts','Jeans','Accessories'];
+  document.getElementById('catTabs').innerHTML = CATS.map(c=>`<div class="cat-tab ${c==='All'?'active':''}" onclick="setCategory('${c}')">${c}</div>`).join('');
+  document.getElementById('filterCategory').innerHTML = CATS.map(c=>`<div class="filter-chip ${c==='All'?'active':''}" data-cat="${c}" onclick="setCategory('${c}')">${c}</div>`).join('');
+  const ALL_SIZES = ['XS','S','M','L','XL'];
+  document.getElementById('filterSize').innerHTML = ALL_SIZES.map(s=>`<div class="filter-chip" onclick="toggleSizeFilter('${s}', this)">${s}</div>`).join('');
+
+  function setCategory(c){
+    state.shop.category = c;
+    document.querySelectorAll('.cat-tab').forEach(el=>el.classList.toggle('active', el.textContent===c));
+    document.querySelectorAll('#filterCategory .filter-chip').forEach(el=>el.classList.toggle('active', el.dataset.cat===c));
+    renderShop();
+  }
+  function toggleSizeFilter(s, el){
+    if(state.shop.sizes.has(s)){ state.shop.sizes.delete(s); el.classList.remove('active'); }
+    else { state.shop.sizes.add(s); el.classList.add('active'); }
+    renderShop();
+  }
+  function onFilterChange(){
+    state.shop.maxPrice = Number(document.getElementById('priceRange').value);
+    document.getElementById('priceVal').textContent = '$'+state.shop.maxPrice;
+    state.shop.sort = document.getElementById('sortSelect').value;
+    renderShop();
+  }
+  function resetFilters(){
+    state.shop = {category:'All', sizes:new Set(), maxPrice:220, sort:'featured', query:''};
+    document.getElementById('priceRange').value = 220;
+    document.getElementById('priceVal').textContent = '$220';
+    document.getElementById('searchInput').value='';
+    document.querySelectorAll('.filter-chip').forEach(el=>el.classList.remove('active'));
+    document.querySelector('#filterCategory .filter-chip').classList.add('active');
+    document.querySelectorAll('.cat-tab').forEach(el=>el.classList.toggle('active', el.textContent==='All'));
+    renderShop();
+  }
+  function openShop(cat){
+    showView('shop');
+    if(cat) setCategory(cat); else renderShop();
+  }
+  function renderShop(){
+    let list = PRODUCTS.filter(p=>{
+      if(state.shop.category!=='All' && p.category!==state.shop.category) return false;
+      if(state.shop.sizes.size && ![...state.shop.sizes].some(s=>p.sizes.includes(s))) return false;
+      if(p.price > state.shop.maxPrice) return false;
+      if(state.shop.query && !p.name.toLowerCase().includes(state.shop.query.toLowerCase())) return false;
+      return true;
+    });
+    if(state.shop.sort==='priceLow') list.sort((a,b)=>a.price-b.price);
+    else if(state.shop.sort==='priceHigh') list.sort((a,b)=>b.price-a.price);
+    else if(state.shop.sort==='newest') list.sort((a,b)=>new Date(b.date)-new Date(a.date));
+    document.getElementById('resultsCount').textContent = list.length + ' item' + (list.length!==1?'s':'');
+    document.getElementById('shopGrid').innerHTML = list.length ? list.map(productCard).join('') :
+      `<div class="empty-state" style="grid-column:1/-1;">No pieces match those filters yet.<br/><button class="btn btn-outline btn-sm" style="margin-top:14px;" onclick="resetFilters()">Clear Filters</button></div>`;
+  }
+
+  // ===== PRODUCT DETAIL =====
+  function openProduct(id){
+    state.currentProductId = id;
+    const p = PRODUCTS.find(x=>x.id===id);
+    state.pdSize = p.sizes[0]; state.pdQty = 1;
+    renderProductDetail();
+    showView('product');
+  }
+  function renderProductDetail(){
+    const p = PRODUCTS.find(x=>x.id===state.currentProductId);
+    if(!p) return;
+    document.getElementById('pdLayout').innerHTML = `
+      <div>
+        <div class="pd-visual">${p.icon}</div>
+        <div class="pd-swatches">${COLORWAYS.map((c,i)=>`<div class="swatch ${i===0?'selected':''}" style="background:${c}" onclick="selectSwatch(this)"></div>`).join('')}</div>
+      </div>
+      <div class="pd-info">
+        <span class="card-cat">${p.category}</span>
+        <h1 class="serif">${p.name}</h1>
+        <div class="pd-price">${p.oldPrice?`<del style="color:var(--text-muted);font-weight:500;margin-right:8px;">${fmt(p.oldPrice)}</del>`:''}${fmt(p.price)}</div>
+        <p class="pd-desc">${p.desc}</p>
+        <div class="pd-block">
+          <h4>Size</h4>
+          <div class="size-row size-row-lg" id="pdSizeRow">${p.sizes.map(s=>`<span class="size-chip ${s===state.pdSize?'selected':''}" onclick="selectPdSize('${s}')">${s}</span>`).join('')}</div>
+        </div>
+        <div class="pd-block">
+          <h4>Quantity</h4>
+          <div class="qty-stepper">
+            <button onclick="changePdQty(-1)">−</button><span id="pdQtyLabel">1</span><button onclick="changePdQty(1)">+</button>
+          </div>
+          <span style="margin-left:14px;font-size:12px;color:var(--text-muted);">${p.stock} in stock</span>
+        </div>
+        <div class="pd-actions">
+          <button class="btn btn-outline" onclick="addToCart(${p.id}, state.pdSize, state.pdQty); showToast('Added to bag')">Add to Cart</button>
+          <button class="btn btn-primary" onclick="buyNow(${p.id})">Buy Now</button>
+        </div>
+        <div class="trust-row">
+          <div><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Secure Checkout</div>
+          <div><svg viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg> Free Returns, 30 Days</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> Ships in 48hrs</div>
+        </div>
+      </div>`;
+  }
+  function selectSwatch(el){ document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('selected')); el.classList.add('selected'); }
+  function selectPdSize(s){ state.pdSize = s; document.querySelectorAll('#pdSizeRow .size-chip').forEach(el=>el.classList.toggle('selected', el.textContent===s)); }
+  function changePdQty(d){ state.pdQty = Math.max(1, state.pdQty + d); document.getElementById('pdQtyLabel').textContent = state.pdQty; }
+  function buyNow(id){ addToCart(id, state.pdSize, state.pdQty); showView('cart'); }
+
+  // ===== CART =====
+  function cartLine(c){
+    const p = PRODUCTS.find(x=>x.id===c.id);
+    return `<div class="cart-item">
+      <div class="product-visual">${p.icon}</div>
+      <div class="ci-info">
+        <h4 class="serif">${p.name}</h4>
+        <span>Size ${c.size}</span><br/>
+        <div class="qty-stepper" style="margin-top:8px;">
+          <button onclick="changeCartQty(${p.id},'${c.size}',-1)">−</button><span>${c.qty}</span><button onclick="changeCartQty(${p.id},'${c.size}',1)">+</button>
+        </div>
+      </div>
+      <div class="ci-right">
+        <div class="ci-price">${fmt(p.price*c.qty)}</div>
+        <button class="remove-link" onclick="removeFromCart(${p.id},'${c.size}')">Remove</button>
+      </div>
+    </div>`;
+  }
+  function changeCartQty(id, size, d){
+    const item = state.cart.find(c=>c.id===id && c.size===size);
+    item.qty += d;
+    if(item.qty<=0) state.cart = state.cart.filter(c=>!(c.id===id && c.size===size));
+    updateBadges(); renderCart(); persistCart();
+  }
+  function removeFromCart(id, size){ state.cart = state.cart.filter(c=>!(c.id===id && c.size===size)); updateBadges(); renderCart(); showToast('Removed from bag'); persistCart(); }
+  let promoApplied = false;
+  function applyPromo(){
+    const code = document.getElementById('promoInput').value.trim().toUpperCase();
+    if(code==='LAVENDER15'){ promoApplied = true; showToast('Promo code applied — 15% off'); }
+    else { promoApplied = false; showToast('Invalid or expired code'); }
+    renderCart();
+  }
+  function renderCart(){
+    const el = document.getElementById('cartItems');
+    const count = state.cart.reduce((s,c)=>s+c.qty,0);
+    document.getElementById('cartCountLabel').textContent = count + ' item' + (count!==1?'s':'') + ' in your bag';
+    el.innerHTML = state.cart.length ? state.cart.map(cartLine).join('') :
+      `<div class="empty-state">Your bag is empty.<br/><button class="btn btn-primary btn-sm" style="margin-top:16px;" onclick="openShop()">Start Shopping</button></div>`;
+    const subtotal = state.cart.reduce((s,c)=>s + PRODUCTS.find(p=>p.id===c.id).price * c.qty, 0);
+    const shipping = subtotal===0 ? 0 : (subtotal>=150 ? 0 : 8);
+    const discount = promoApplied ? subtotal*0.15 : 0;
+    document.getElementById('sumSubtotal').textContent = fmt(subtotal);
+    document.getElementById('sumShipping').textContent = shipping===0 ? 'Free' : fmt(shipping);
+    document.getElementById('sumDiscountRow').style.display = discount>0 ? 'flex' : 'none';
+    document.getElementById('sumDiscount').textContent = '-'+fmt(discount);
+    document.getElementById('sumTotal').textContent = fmt(Math.max(0,subtotal+shipping-discount));
+  }
+  async function checkout(){
+    if(!state.cart.length){ showToast('Your bag is empty'); return; }
+    if(!state.loggedIn){ showToast('Please log in to check out'); showView('login'); return; }
+    if(!window.dbCreateOrder){ showToast('Still connecting — try again in a moment'); return; }
+    const subtotal = state.cart.reduce((s,c)=>s + PRODUCTS.find(p=>p.id===c.id).price * c.qty, 0);
+    const shipping = subtotal===0 ? 0 : (subtotal>=150 ? 0 : 8);
+    const discount = promoApplied ? subtotal*0.15 : 0;
+    const total = Math.max(0, subtotal + shipping - discount);
+    const itemsSummary = state.cart.map(c=>{
+      const p = PRODUCTS.find(x=>x.id===c.id);
+      return p ? `${p.name} (x${c.qty})` : '';
+    }).filter(Boolean).join(', ');
+    const order = {
+      uid: currentUid,
+      customer: state.userName || 'Guest',
+      customerEmail: state.userEmail || '',
+      date: new Date().toISOString().slice(0,10),
+      items: itemsSummary,
+      cart: state.cart,
+      total: Number(total.toFixed(2)),
+      status: 'Processing'
+    };
+    try{
+      await window.dbCreateOrder(order);
+      showToast('Order placed — thank you! 🤍');
+      state.cart = []; promoApplied = false; updateBadges(); renderCart();
+      persistCart();
+    }catch(err){
+      showToast('Could not place order — please try again.');
+      console.error(err);
+    }
+  }
+
+  // ===== AUTH =====
+  let authMode = 'login';
+  function setAuthTab(mode){
+    authMode = mode;
+    document.getElementById('tabLogin').classList.toggle('active', mode==='login');
+    document.getElementById('tabSignup').classList.toggle('active', mode==='signup');
+    document.getElementById('nameField').style.display = mode==='signup' ? 'block' : 'none';
+    document.getElementById('authSubmitBtn').textContent = mode==='signup' ? 'Create Account' : 'Log In';
+    document.getElementById('forgotPasswordRow').style.display = mode==='signup' ? 'none' : 'block';
+    hideAuthError();
+    document.getElementById('authTitle').innerHTML = mode==='signup'
+      ? `<span class="eyebrow">Join Lavender</span><h2 class="serif" style="font-size:24px;font-weight:500;margin-bottom:22px;">Create your account</h2>`
+      : `<span class="eyebrow">Welcome Back</span><h2 class="serif" style="font-size:24px;font-weight:500;margin-bottom:22px;">Log in to your account</h2>`;
+    document.getElementById('authFoot').innerHTML = mode==='signup'
+      ? `Already have an account? <a onclick="setAuthTab('login')" style="color:var(--lavender-deep);font-weight:700;">Log in</a>`
+      : `New here? <a onclick="setAuthTab('signup')" style="color:var(--lavender-deep);font-weight:700;">Create an account</a>`;
+  }
+  function showAuthError(msg){
+    const el = document.getElementById('authError');
+    el.textContent = msg; el.style.display = 'block';
+  }
+  function hideAuthError(){
+    const el = document.getElementById('authError');
+    el.textContent = ''; el.style.display = 'none';
+  }
+  async function handleAuth(e){
+    e.preventDefault();
+    hideAuthError();
+    if(!window.firebaseSignUp){ showToast('Sign-in is still loading — try again in a moment'); return; }
+    const name = document.getElementById('authName').value.trim();
+    const email = document.getElementById('authEmail').value.trim();
+    const password = document.getElementById('authPassword').value;
+    const btn = document.getElementById('authSubmitBtn');
+    const originalLabel = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Please wait…';
+    try{
+      if(authMode==='signup'){
+        const user = await window.firebaseSignUp(name, email, password);
+        showToast(`Welcome, ${user.displayName || name || email.split('@')[0]}!`);
+      } else {
+        await window.firebaseLogIn(email, password);
+        showToast('Logged in successfully');
+      }
+      document.getElementById('authForm').reset();
+      showView('dashboard');
+    } catch(err){
+      showAuthError(window.firebaseFriendlyError ? window.firebaseFriendlyError(err) : (err.message || 'Something went wrong. Please try again.'));
+    } finally {
+      btn.disabled = false; btn.textContent = originalLabel;
+    }
+  }
+  async function googleSignIn(){
+    hideAuthError();
+    if(!window.firebaseGoogleSignIn){ showToast('Sign-in is still loading — try again in a moment'); return; }
+    try{
+      await window.firebaseGoogleSignIn();
+      showToast('Signed in with Google');
+      showView('dashboard');
+    }catch(err){
+      showAuthError(window.firebaseFriendlyError ? window.firebaseFriendlyError(err) : (err.message || 'Something went wrong. Please try again.'));
+    }
+  }
+  async function forgotPassword(){
+    const email = document.getElementById('authEmail').value.trim();
+    if(!email){ showAuthError('Enter your email above first, then tap "Forgot password?"'); return; }
+    if(!window.firebaseResetPassword){ showToast('Still loading — try again in a moment'); return; }
+    try{
+      await window.firebaseResetPassword(email);
+      showToast(`Password reset email sent to ${email}`);
+    }catch(err){
+      showAuthError(window.firebaseFriendlyError ? window.firebaseFriendlyError(err) : (err.message || 'Could not send reset email.'));
+    }
+  }
+  function logOut(){
+    if(!window.firebaseLogOut){ return; }
+    window.firebaseLogOut().then(()=>{
+      showToast('Logged out');
+      showView('home');
+    }).catch(err=>{
+      showToast(window.firebaseFriendlyError ? window.firebaseFriendlyError(err) : 'Could not log out — try again.');
+    });
+  }
+  // Called by the Firebase module script whenever auth state changes
+  // (initial page load, login, signup, logout, or session restored from a previous visit).
+  window.onFirebaseAuthChange = function(user){
+    if(user){
+      state.loggedIn = true;
+      state.userName = user.displayName || (user.email ? user.email.split('@')[0] : 'Jane Doe');
+      state.userEmail = user.email || '';
+      currentUid = user.uid;
+      // Make sure a profile record exists for this user (used by the admin Users tab).
+      if(window.dbSaveProfile){
+        window.dbSaveProfile(currentUid, { name: state.userName, email: state.userEmail, role: 'Customer' });
+      }
+    } else {
+      state.loggedIn = false;
+      state.userName = '';
+      state.userEmail = '';
+      currentUid = null;
+      state.cart = [];
+      state.wishlist = new Set();
+      updateBadges();
+    }
+    const setNameEl = document.getElementById('setName');
+    const setEmailEl = document.getElementById('setEmail');
+    if(setNameEl) setNameEl.value = state.userName;
+    if(setEmailEl) setEmailEl.value = state.userEmail;
+    if(document.getElementById('view-dashboard').classList.contains('active') && !state.loggedIn){
+      showView('login');
+    }
+  };
+
+  // Fired whenever /users/{uid} changes in the database (cart, wishlist, profile),
+  // including the very first load right after login.
+  window.onUserDataSync = function(userData){
+    if(!state.loggedIn) return;
+    state.cart = Array.isArray(userData.cart) ? userData.cart.filter(Boolean) : [];
+    state.wishlist = new Set(Array.isArray(userData.wishlist) ? userData.wishlist.filter(v=>v!=null) : []);
+    if(userData.profile && userData.profile.address){
+      const setAddr = document.getElementById('setAddress');
+      if(setAddr) setAddr.value = userData.profile.address;
+    }
+    updateBadges();
+    if(document.getElementById('view-cart').classList.contains('active')) renderCart();
+    if(document.getElementById('view-dashboard').classList.contains('active')) renderDashboard();
+  };
+
+  // Fired whenever /products changes in the database — keeps the whole catalog live.
+  window.onProductsSync = function(list){
+    if(!list.length) return; // don't wipe the UI before the initial seed finishes
+    list.sort((a,b)=>a.id-b.id);
+    PRODUCTS.length = 0;
+    list.forEach((p,i)=>{
+      p.iconSeed = (p.iconSeed!=null) ? p.iconSeed : i;
+      p.icon = iconFor(p.category, p.iconSeed);
+      PRODUCTS.push(p);
+    });
+    renderAllProductGrids();
+    if(document.getElementById('view-shop').classList.contains('active')) renderShop();
+    if(document.getElementById('view-admin').classList.contains('active')) renderAdmin();
+    if(document.getElementById('view-dashboard').classList.contains('active')) renderDashboard();
+    if(document.getElementById('view-product').classList.contains('active')) renderProductDetail();
+    if(document.getElementById('view-cart').classList.contains('active')) renderCart();
+  };
+
+  // Fired whenever /orders changes in the database — feeds both the user's
+  // Order History panel and the admin Orders tab.
+  window.onOrdersSync = function(list){
+    allOrders = list;
+    if(document.getElementById('view-dashboard').classList.contains('active')) renderDashboard();
+    if(document.getElementById('view-admin').classList.contains('active')) renderAdmin();
+  };
+
+  // Fired whenever /users changes in the database — feeds the admin Users tab.
+  window.onAllUsersSync = function(list){
+    ADMIN_USERS = list;
+    if(document.getElementById('view-admin').classList.contains('active')) renderAdmin();
+  };
+
+  // Bootstraps the Realtime Database bridge once the Firebase module has loaded.
+  let firebaseReadyFlag = false;
+  window.addEventListener('firebaseReady', function(){
+    firebaseReadyFlag = true;
+    if(window.dbSeedProductsIfEmpty){
+      window.dbSeedProductsIfEmpty(PRODUCTS.map(({icon, ...rest})=>rest));
+    }
+    if(window.dbListenProducts) window.dbListenProducts();
+    if(window.dbListenOrders) window.dbListenOrders();
+    if(window.dbListenAllUsers) window.dbListenAllUsers();
+  });
+  // If Firebase never finishes loading (network/config issue), say so clearly
+  // instead of leaving the login form stuck on "Please wait…" forever.
+  setTimeout(function(){
+    if(!firebaseReadyFlag){
+      console.error('Firebase did not initialize within 8s — check the browser console for the actual error.');
+      showToast('Could not connect to the sign-in service — check your connection and reload');
+    }
+  }, 8000);
+
+  // ===== DASHBOARD =====
+  function setDashTab(name){
+    document.querySelectorAll('.dash-nav button').forEach(b=>b.classList.toggle('active', b.dataset.panel===name));
+    document.querySelectorAll('.dash-panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('panel-'+name).classList.add('active');
+  }
+  function renderDashboard(){
+    if(!state.loggedIn){ showView('login'); showToast('Please log in to view your dashboard'); return; }
+    const myOrders = allOrders.filter(o=>o.uid===currentUid).sort((a,b)=> (b.date||'').localeCompare(a.date||''));
+    document.getElementById('ordersList').innerHTML = myOrders.length ? myOrders.map(o=>`
+      <div class="order-row">
+        <div><strong>${o.id}</strong><br/><span style="color:var(--text-muted);">${o.date}</span></div>
+        <div style="color:var(--text-muted);">${o.items}</div>
+        <div><strong>${fmt(o.total)}</strong></div>
+        <div class="status-pill status-${o.status}">${o.status}</div>
+      </div>`).join('') : `<div class="empty-state">No orders yet. Your past orders will show up here.</div>`;
+    const saved = PRODUCTS.filter(p=>state.wishlist.has(p.id));
+    document.getElementById('savedGrid').innerHTML = saved.length ? saved.map(productCard).join('') :
+      `<div class="empty-state">No saved items yet. Tap the heart on any product to save it here.</div>`;
+  }
+  async function saveSettings(e){
+    e.preventDefault();
+    if(!state.loggedIn || !currentUid){ showToast('Please log in first'); return; }
+    const name = document.getElementById('setName').value.trim();
+    const address = document.getElementById('setAddress').value.trim();
+    try{
+      if(name && window.firebaseUpdateProfile) await window.firebaseUpdateProfile(name);
+      if(window.dbSaveProfile) await window.dbSaveProfile(currentUid, { name: name || state.userName, email: state.userEmail, address, role: 'Customer' });
+      if(name) state.userName = name;
+      showToast('Account settings saved');
+    }catch(err){
+      showToast('Could not save settings — please try again.');
+      console.error(err);
+    }
+  }
+
+  // ===== ADMIN =====
+  function setAdminTab(name){
+    document.querySelectorAll('.admin-tab').forEach(t=>t.classList.toggle('active', t.textContent.toLowerCase()===name));
+    document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('admin-'+name).classList.add('active');
+  }
+  function renderAdmin(){
+    document.getElementById('adminProductCount').textContent = PRODUCTS.length + ' products';
+    document.getElementById('adminProductsTable').innerHTML = PRODUCTS.map(p=>`
+      <tr><td><strong>${p.name}</strong></td><td>${p.category}</td><td>${fmt(p.price)}</td><td>${p.stock}</td>
+      <td><button class="icon-link" onclick="openProductModal(${p.id})">Edit</button><button class="icon-link danger" onclick="deleteProduct(${p.id})">Delete</button></td></tr>`).join('');
+    document.getElementById('adminOrdersTable').innerHTML = allOrders.length ? allOrders.map(o=>`
+      <tr><td><strong>${o.id.slice(-8)}</strong></td><td>${o.customer||''}</td><td>${o.date||''}</td><td>${fmt(o.total||0)}</td>
+      <td><select onchange="updateOrderStatus('${o.id}', this.value)">
+        ${['Processing','Shipped','Delivered','Cancelled'].map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}
+      </select></td></tr>`).join('') : `<tr><td colspan="5" style="color:var(--text-muted);">No orders yet.</td></tr>`;
+    document.getElementById('adminUsersTable').innerHTML = ADMIN_USERS.length ? ADMIN_USERS.map(u=>`
+      <tr><td>${u.name||'—'}</td><td>${u.email||'—'}</td><td><span class="role-badge">${u.role||'Customer'}</span></td><td>${u.joined||'—'}</td>
+      <td><button class="icon-link danger" onclick="removeAdminUser('${u.uid}')">Remove</button></td></tr>`).join('') : `<tr><td colspan="5" style="color:var(--text-muted);">No registered users yet.</td></tr>`;
+  }
+  function updateOrderStatus(orderId, status){
+    if(!window.dbUpdateOrderStatus){ showToast('Still connecting — try again in a moment'); return; }
+    window.dbUpdateOrderStatus(orderId, status).then(()=>showToast('Order status updated')).catch(()=>showToast('Could not update order'));
+  }
+  function removeAdminUser(uid){
+    if(!window.dbRemoveUserRecord){ showToast('Still connecting — try again in a moment'); return; }
+    window.dbRemoveUserRecord(uid)
+      .then(()=>showToast('User record removed (their login still exists — deleting the account itself requires the Firebase console or Admin SDK)'))
+      .catch(()=>showToast('Could not remove user'));
+  }
+  function deleteProduct(id){
+    if(!window.dbDeleteProduct){ showToast('Still connecting — try again in a moment'); return; }
+    window.dbDeleteProduct(id).then(()=>showToast('Product deleted')).catch(()=>showToast('Could not delete product'));
+  }
+  function openProductModal(id){
+    document.getElementById('productModalOverlay').classList.add('open');
+    if(id){
+      const p = PRODUCTS.find(x=>x.id===id);
+      document.getElementById('productModalTitle').textContent = 'Edit Product';
+      document.getElementById('pmId').value = id;
+      document.getElementById('pmName').value = p.name;
+      document.getElementById('pmCategory').value = p.category;
+      document.getElementById('pmPrice').value = p.price;
+      document.getElementById('pmStock').value = p.stock;
+      document.getElementById('pmSizes').value = p.sizes.join(',');
+      document.getElementById('pmDesc').value = p.desc;
+    } else {
+      document.getElementById('productModalTitle').textContent = 'Add Product';
+      document.getElementById('pmId').value = '';
+      ['pmName','pmDesc'].forEach(f=>document.getElementById(f).value='');
+      document.getElementById('pmCategory').value = 'Dresses';
+      document.getElementById('pmPrice').value = '';
+      document.getElementById('pmStock').value = '';
+      document.getElementById('pmSizes').value = 'XS,S,M,L,XL';
+    }
+  }
+  function closeProductModal(){ document.getElementById('productModalOverlay').classList.remove('open'); }
+  function submitProductModal(e){
+    e.preventDefault();
+    if(!window.dbSaveProduct){ showToast('Still connecting — try again in a moment'); return; }
+    const id = document.getElementById('pmId').value;
+    const data = {
+      name: document.getElementById('pmName').value,
+      category: document.getElementById('pmCategory').value,
+      price: Number(document.getElementById('pmPrice').value),
+      stock: Number(document.getElementById('pmStock').value),
+      sizes: document.getElementById('pmSizes').value.split(',').map(s=>s.trim()).filter(Boolean),
+      desc: document.getElementById('pmDesc').value,
+    };
+    let product;
+    if(id){
+      const existing = PRODUCTS.find(x=>x.id===Number(id)) || {};
+      product = { ...existing, ...data, id: Number(id) };
+    } else {
+      const newId = PRODUCTS.length ? Math.max(...PRODUCTS.map(p=>p.id)) + 1 : 1;
+      product = { id:newId, ...data, oldPrice:null, tags:['new'], date: new Date().toISOString().slice(0,10), iconSeed: newId };
+    }
+    delete product.icon; // icon is derived client-side, not stored
+    window.dbSaveProduct(product)
+      .then(()=>{ showToast(id ? 'Product updated' : 'Product added'); closeProductModal(); })
+      .catch(()=>showToast('Could not save product'));
+  }
+  document.getElementById('productModalOverlay').addEventListener('click', e=>{ if(e.target.id==='productModalOverlay') closeProductModal(); });
+
+  // ===== THEME =====
+  function toggleTheme(){
+    state.theme = state.theme==='light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', state.theme);
+    document.body.setAttribute('data-theme', state.theme);
+    document.getElementById('themeIcon').innerHTML = state.theme==='dark'
+      ? '<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>'
+      : '<circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>';
+    document.getElementById('themeColorMeta').setAttribute('content', state.theme==='dark' ? '#141019' : '#FCFBFC');
+  }
+
+  // ===== INIT =====
+  renderAllProductGrids();
+  updateBadges();
+  if(location.protocol === 'file:'){
+    console.warn('This page is open via file:// — browsers block ES module imports (required for Firebase) from local files, so sign-in will never finish loading. Serve this file over http/https instead, e.g. `python3 -m http.server` in this folder, or a Live Server extension, or real hosting.');
+    setTimeout(()=>showToast('Sign-in needs this page served over http(s), not opened as a local file — see console'), 800);
+  }
+</script>
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-analytics.js";
+  import {
+    getAuth,
+    onAuthStateChanged,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut,
+    updateProfile,
+    sendPasswordResetEmail,
+    GoogleAuthProvider,
+    signInWithPopup
+  } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+  import {
+    getDatabase,
+    ref,
+    set,
+    get,
+    push,
+    update,
+    remove,
+    onValue
+  } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
+
+  try {
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyCNkkek4DNZxzox8Dbr8VtNcTfhctgf8Fs",
+    authDomain: "lavender-8bd5d.firebaseapp.com",
+    databaseURL: "https://lavender-8bd5d-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "lavender-8bd5d",
+    storageBucket: "lavender-8bd5d.firebasestorage.app",
+    messagingSenderId: "352932539421",
+    appId: "1:352932539421:web:dadfcc50d1bd060323eaf4",
+    measurementId: "G-3YQ5PTJ57M"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  // Analytics can throw in sandboxed/preview environments (blocked cookies, CSP, etc).
+  // That must never take down auth/database setup below, so it's isolated here.
+  try { getAnalytics(app); } catch(err) { console.warn('Analytics unavailable (safe to ignore):', err); }
+  const auth = getAuth(app);
+  const googleProvider = new GoogleAuthProvider();
+  const db = getDatabase(app);
+
+  // Map Firebase error codes to friendly, user-facing messages.
+  function friendlyError(err){
+    const messages = {
+      'auth/email-already-in-use': 'That email is already registered — try logging in instead.',
+      'auth/invalid-email': 'Please enter a valid email address.',
+      'auth/weak-password': 'Password should be at least 6 characters.',
+      'auth/missing-password': 'Please enter a password.',
+      'auth/user-not-found': 'No account found with that email.',
+      'auth/wrong-password': 'Incorrect email or password.',
+      'auth/invalid-credential': 'Incorrect email or password.',
+      'auth/invalid-login-credentials': 'Incorrect email or password.',
+      'auth/too-many-requests': 'Too many attempts — please wait a moment and try again.',
+      'auth/popup-closed-by-user': 'Google sign-in was cancelled.',
+      'auth/popup-blocked': 'Your browser blocked the Google sign-in popup — allow popups for this site and try again.',
+      'auth/network-request-failed': 'Network error — check your connection and try again.',
+      'auth/operation-not-allowed': 'This sign-in method isn\'t enabled yet — enable Email/Password (and Google, if used) under Authentication → Sign-in method in the Firebase Console.',
+      'auth/unauthorized-domain': 'This domain isn\'t authorized for sign-in — add it under Authentication → Settings → Authorized domains in the Firebase Console.',
+      'auth/configuration-not-found': 'Firebase Authentication isn\'t set up for this project yet — enable it in the Firebase Console.'
+    };
+    return messages[err && err.code] || (err && err.message) || 'Something went wrong. Please try again.';
+  }
+  window.firebaseFriendlyError = friendlyError;
+
+  // Exposed to the main (non-module) app script so existing onclick/onsubmit handlers can call it.
+  window.firebaseSignUp = async function(name, email, password){
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+    if(name){ await updateProfile(cred.user, { displayName: name }); }
+    return cred.user;
+  };
+
+  window.firebaseLogIn = async function(email, password){
+    const cred = await signInWithEmailAndPassword(auth, email, password);
+    return cred.user;
+  };
+
+  window.firebaseGoogleSignIn = async function(){
+    const cred = await signInWithPopup(auth, googleProvider);
+    return cred.user;
+  };
+
+  window.firebaseResetPassword = function(email){
+    return sendPasswordResetEmail(auth, email);
+  };
+
+  window.firebaseLogOut = function(){
+    return signOut(auth);
+  };
+
+  window.firebaseUpdateProfile = function(name){
+    if(!auth.currentUser) return Promise.resolve();
+    return updateProfile(auth.currentUser, { displayName: name });
+  };
+
+  // ===== Realtime Database (products, per-user cart/wishlist/profile, orders) =====
+
+  // Products catalog — shared, lives at /products/{id}
+  window.dbSeedProductsIfEmpty = async function(initialProducts){
+    try{
+      const snap = await get(ref(db, 'products'));
+      if(!snap.exists()){
+        const updates = {};
+        initialProducts.forEach(p=>{ updates[p.id] = p; });
+        await update(ref(db, 'products'), updates);
+      }
+    }catch(err){ console.error('Product seed failed:', err); }
+  };
+  window.dbListenProducts = function(){
+    onValue(ref(db, 'products'), (snap)=>{
+      const val = snap.val() || {};
+      const list = Object.values(val);
+      if(typeof window.onProductsSync === 'function') window.onProductsSync(list);
+    }, (err)=>console.error('Product sync error:', err));
+  };
+  window.dbSaveProduct = function(product){
+    return set(ref(db, 'products/' + product.id), product);
+  };
+  window.dbDeleteProduct = function(id){
+    return remove(ref(db, 'products/' + id));
+  };
+
+  // Per-user data — lives at /users/{uid}/{profile,cart,wishlist}
+  let userDataUnsub = null;
+  window.dbListenUserData = function(uid){
+    if(userDataUnsub){ userDataUnsub(); userDataUnsub = null; }
+    userDataUnsub = onValue(ref(db, 'users/' + uid), (snap)=>{
+      const val = snap.val() || {};
+      if(typeof window.onUserDataSync === 'function') window.onUserDataSync(val);
+    }, (err)=>console.error('User data sync error:', err));
+  };
+  window.dbStopUserDataListen = function(){
+    if(userDataUnsub){ userDataUnsub(); userDataUnsub = null; }
+  };
+  window.dbSaveCart = function(uid, cart){ return set(ref(db, 'users/' + uid + '/cart'), cart); };
+  window.dbSaveWishlist = function(uid, ids){ return set(ref(db, 'users/' + uid + '/wishlist'), ids); };
+  window.dbSaveProfile = function(uid, profile){ return update(ref(db, 'users/' + uid + '/profile'), profile); };
+  window.dbRemoveUserRecord = function(uid){ return remove(ref(db, 'users/' + uid)); };
+
+  // All user profiles — for the admin Users tab, lives at /users/{uid}/profile
+  window.dbListenAllUsers = function(){
+    onValue(ref(db, 'users'), (snap)=>{
+      const val = snap.val() || {};
+      const list = Object.entries(val).map(([uid, u])=>({ uid, ...(u.profile || {}) }));
+      if(typeof window.onAllUsersSync === 'function') window.onAllUsersSync(list);
+    }, (err)=>console.error('User list sync error:', err));
+  };
+
+  // Orders — shared, lives at /orders/{orderId}, each tagged with uid
+  window.dbListenOrders = function(){
+    onValue(ref(db, 'orders'), (snap)=>{
+      const val = snap.val() || {};
+      const list = Object.entries(val).map(([id, o])=>({ id, ...o }));
+      if(typeof window.onOrdersSync === 'function') window.onOrdersSync(list);
+    }, (err)=>console.error('Order sync error:', err));
+  };
+  window.dbCreateOrder = async function(order){
+    const newRef = push(ref(db, 'orders'));
+    await set(newRef, order);
+    return newRef.key;
+  };
+  window.dbUpdateOrderStatus = function(orderId, status){
+    return update(ref(db, 'orders/' + orderId), { status });
+  };
+
+  // Keeps the app's UI state in sync with Firebase — fires on load (restoring a
+  // previous session), and after every login, signup, Google sign-in, or logout.
+  onAuthStateChanged(auth, (user) => {
+    if(typeof window.onFirebaseAuthChange === 'function'){
+      window.onFirebaseAuthChange(user);
+    }
+    if(user){
+      window.dbListenUserData(user.uid);
+    } else {
+      window.dbStopUserDataListen();
+    }
+  });
+
+  // Let the main app script know the database bridge is ready to use.
+  window.dispatchEvent(new Event('firebaseReady'));
+  } catch(err){
+    console.error('Firebase failed to initialize:', err);
+    if(typeof window.showToast === 'function'){
+      window.showToast('Firebase failed to load — open the browser console for details');
+    }
+  }
+</script>
+</body>
+</html>
